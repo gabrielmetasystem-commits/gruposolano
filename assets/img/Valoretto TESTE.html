@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Valoretto Móveis e Planejados</title>
+<meta name="description" content="Valoretto Móveis e Planejados — Elegância e funcionalidade em cada detalhe. Projetos planejados com materiais de alta qualidade e atendimento personalizado." />
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =================== TIPOGRAFIA =================== */
+@font-face{
+  font-family:"Istanbul";
+  src:url("fonts/Istanbul.woff2") format("woff2");
+  font-weight:300 900;
+  font-style:normal;
+  font-display:swap;
+}
+
+/* =================== PALETA E TOKENS =================== */
+:root{
+  --navy-1:#111b2a;
+  --navy-2:#0f1726;
+  --navy-3:#0c1422;
+  --navy-4:#0a1120;
+  --navy-5:#0b1322;
+
+  --gold:#CA9862;
+  --gold-grad:linear-gradient(90deg,#8e6a3d 0%, #caa06a 35%, #f2d98f 55%, #c79356 100%);
+
+  --text:#ffffff;
+  --muted:#e8e8e8;
+
+  --stroke:#1f2a3f;
+  --panel:rgba(255,255,255,.03);
+
+  --max:1180px;
+  --radius:16px;
+  --radius-lg:22px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--text);background:var(--navy-2);font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial;scroll-behavior:smooth}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(var(--max),92vw);margin-inline:auto}
+
+/* Headings */
+.h1,.h2,.h3{font-family:"Istanbul","Poppins",serif;letter-spacing:.2px}
+.h1{font-weight:800;line-height:1.06;font-size:clamp(34px,5vw,58px)}
+.h2{font-weight:700;line-height:1.15;font-size:clamp(26px,3.6vw,40px)}
+.h3{font-weight:700;line-height:1.2;font-size:clamp(20px,2.4vw,28px)}
+
+.muted{color:var(--muted)}
+.section{padding:72px 0}
+.grid{display:grid;gap:28px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 22px;border-radius:12px;border:0;cursor:pointer;
+  font-weight:800;color:#141414;background:var(--gold-grad);box-shadow:var(--shadow);
+  transition:transform .12s ease, opacity .12s ease;
+}
+.btn:hover{transform:translateY(-1px);opacity:.96}
+
+.gold-underline{position:relative;display:inline-block}
+.gold-underline::after{
+  content:"";position:absolute;left:0;bottom:-8px;height:3px;width:100%;
+  background:var(--gold-grad);border-radius:999px;
+}
+.gold-border{border:1px solid transparent;background:
+  linear-gradient(var(--navy-3),var(--navy-3)) padding-box,
+  var(--gold-grad) border-box;border-radius:var(--radius);
+}
+
+/* =================== NAV =================== */
+.nav{
+  position:fixed;inset:0 auto auto 0;height:88px;width:100%;z-index:50;
+  background:rgba(17,27,42,.86);backdrop-filter:saturate(120%) blur(10px);
+  border-bottom:1px solid var(--stroke);
+}
+.nav .inner{height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-row a{display:inline-flex;align-items:center}
+.brand-row img{
+  height:90px; width:auto; object-fit:contain; cursor:pointer;
+  filter:drop-shadow(0 1px 0 rgba(0,0,0,.25));
+}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{font-weight:700;opacity:.95}
+@media (max-width:980px){ .menu{gap:18px} }
+
+/* =================== HERO =================== */
+.hero{
+  background:
+    radial-gradient(1200px 60% at 25% 40%, rgba(17,27,42,.25), rgba(17,27,42,.92)),
+    var(--navy-1) url('/assets/img/hero-valoretto.jpg') center/cover no-repeat;
+  padding-top:88px;min-height:92vh;display:grid;align-items:center;position:relative;
+}
+@media (min-width:1024px){ .hero{ min-height:100vh; } }
+.hero .content{max-width:640px;padding:60px 0 80px}
+.hero .content p{margin:18px 0 26px}
+.hero .gold-line{height:4px;width:120px;background:var(--gold-grad);border-radius:999px;margin:18px 0}
+
+/* =================== SEÇÃO 2 =================== */
+.s2{background:var(--navy-2)}
+.two-col{grid-template-columns:1.1fr 1fr;align-items:center}
+.two-col .img{aspect-ratio:16/10;background:#000 url('/assets/img/sobre-nos.jpeg') center/cover no-repeat;border-radius:var(--radius-lg)}
+@media (max-width:980px){.two-col{grid-template-columns:1fr}.two-col .img{order:-1}}
+
+/* =================== PRODUTOS (GRADE + HOVER) =================== */
+.produtos{ background: var(--navy-3); padding:72px 0; }
+.produtos .title{
+  text-align:center; font-family:"Istanbul","Poppins",serif;
+  font-weight:800; font-size:clamp(28px,4.6vw,44px); color:var(--gold); margin-bottom:8px;
+}
+.produtos .subtitle{ text-align:center; color:var(--muted); margin:0 0 28px; }
+.prod-grid{
+  width:min(var(--max), 92vw); margin-inline:auto;
+  display:grid; gap:22px; grid-template-columns: repeat(3, 1fr);
+}
+.prod-card{
+  position:relative; border-radius:16px; overflow:hidden;
+  border:1px solid var(--stroke); background:#0f1726; aspect-ratio:16/10;
+}
+.prod-card img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  filter:saturate(102%); transition:transform .35s ease, filter .35s ease;
+}
+.prod-card:hover img{ transform:scale(1.03); filter:saturate(108%) brightness(1.02); }
+
+/* overlay */
+.prod-info{
+  position:absolute; inset:auto 0 0 0; padding:18px 20px;
+  background:linear-gradient(180deg, rgba(6,10,18,0) 0%, rgba(6,10,18,.85) 60%, rgba(6,10,18,.94) 100%);
+  transform:translateY(100%); transition:transform .28s ease; color:#fff;
+}
+.prod-card:hover .prod-info{ transform:translateY(0); }
+.prod-info h3{ margin:0 0 6px; font-size:clamp(18px,2.6vw,24px); font-weight:800; }
+.prod-info p{ margin:0; color:#d7d7d7; font-size:clamp(13px,2.2vw,15px); line-height:1.45; }
+
+@media (max-width:1000px){ .prod-grid{ grid-template-columns: repeat(2,1fr); } }
+@media (max-width:620px){ .prod-grid{ grid-template-columns: 1fr; } }
+
+/* =================== SOBRE =================== */
+.about{background:var(--navy-2)}
+.about .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center}
+.about .shot{aspect-ratio:4/3;background:#000 url('/assets/img/sobre-nos.jpeg') center/cover no-repeat;border-radius:var(--radius-lg)}
+@media (max-width:980px){.about .wrap{grid-template-columns:1fr}}
+
+/* =================== FORM & FAQ =================== */
+.formfaq{background:var(--navy-5)}
+.form-wrap{max-width:980px;margin-inline:auto}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form textarea{grid-column:1/-1;min-height:120px;resize:vertical}
+.input{
+  width:100%;padding:14px 14px;border-radius:12px;border:1px solid var(--stroke);
+  background:#0e1522;color:#fff;
+}
+.faq .item{border-radius:12px;overflow:hidden;background:#0e1522;border:1px solid var(--stroke)}
+.faq .q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;cursor:pointer}
+.faq .a{display:none;padding:0 18px 16px;color:var(--muted)}
+.faq .item.open .a{display:block}
+.faq .item.open .q svg{transform:rotate(45deg)}
+
+/* =================== FOOTER =================== */
+footer{background:var(--navy-4);padding:32px 0;border-top:1px solid var(--stroke)}
+.foot-grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.foot-grid a{color:var(--muted)}
+.copy{margin-top:18px;color:#cfcfcf;font-size:.92rem}
+.madeby{margin-top:6px;color:#bdbdbd;font-size:.9rem}
+.madeby strong{color:#e6c08f}
+@media (max-width:900px){.foot-grid{grid-template-columns:1fr}}
+
+/* =================== WHATS FIX =================== */
+.whats{
+  position:fixed;
+  right:22px;           /* folga maior p/ não cortar */
+  bottom:24px;          /* folga maior p/ não cortar */
+  height:64px;          /* ligeiramente maior */
+  width:64px;
+  border-radius:50%;
+  display:grid;place-items:center;
+  background:#25D366;color:#fff;
+  box-shadow:var(--shadow);
+  z-index:999;          /* garante ficar acima de tudo */
+}
+.whats svg{width:30px;height:30px;display:block}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAV ================= -->
+<nav class="nav">
+  <div class="container inner">
+    <div class="brand-row">
+      <!-- LOGO AGORA É UM LINK PARA O TOPO -->
+      <a href="#home" aria-label="Voltar ao início">
+        <img src="/assets/img/Prancheta 1@4x.png" alt="Valoretto Móveis e Planejados">
+      </a>
+    </div>
+    <div class="menu">
+      <a href="#sobre">Sobre nós</a>
+      <a href="#produtos">Serviços</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="content">
+      <span class="gold-line" aria-hidden="true"></span>
+      <h1 class="h1">Sua casa merece o<br/>melhor em móveis planejados</h1>
+      <p class="muted">Desenvolvemos e entregamos ambientes planejados sob medida, otimizando cada detalhe para transformar seu espaço em um ambiente funcional, prático e perfeitamente alinhado à sua rotina!</p>
+
+      <!-- CTA direto no WhatsApp -->
+      <a
+        class="btn"
+        href="https://wa.me/5511995643624?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Valoretto%20M%C3%B3veis%20e%20Planejados%20e%20gostaria%20de%20um%20or%C3%A7amento."
+        target="_blank" rel="noopener"
+      >Entre em contato!!</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= SEÇÃO 2 ================= -->
+<section class="section s2">
+  <div class="container grid two-col">
+    <div class="img" title="Vamos modernizar seu lar"></div>
+    <div>
+      <h2 class="h2 gold-underline">Vamos modernizar e<br/>sofisticar seu lar</h2>
+      <p class="muted">Conte com uma equipe altamente especializada trabalhando com muita atenção e carinho para realizar o projeto que você sempre sonhou.</p>
+      <p><a class="btn" href="https://wa.me/5511995643624?text=Ol%C3%A1!%20Quero%20modernizar%20meu%20lar%20com%20a%20Valoretto." target="_blank" rel="noopener">Entre em contato!</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOSSOS PRODUTOS ================= -->
+<section class="produtos" id="produtos">
+  <h2 class="title">Nossos produtos</h2>
+  <p class="subtitle">Veja alguns ambientes que executamos com excelência</p>
+
+  <div class="prod-grid">
+    <figure class="prod-card">
+      <img src="/assets/img/Cozinha.png" alt="Cozinhas planejadas">
+      <figcaption class="prod-info">
+        <h3>Cozinhas</h3>
+        <p>A beleza encontra a funcionalidade: soluções inteligentes, amplo armazenamento e acabamentos premium.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="prod-card">
+      <img src="/assets/img/Sala.png" alt="Salas planejadas">
+      <figcaption class="prod-info">
+        <h3>Salas</h3>
+        <p>Integração e conforto para receber bem, com marcenaria sob medida e iluminação acolhedora.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="prod-card">
+      <img src="/assets/img/Quarto.png" alt="Dormitórios planejados">
+      <figcaption class="prod-info">
+        <h3>Dormitórios</h3>
+        <p>Descanso com design: cabeceiras, roupeiros e nichos planejados para organização e bem-estar.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="prod-card">
+      <img src="/assets/img/Home Office.png" alt="Home office planejado">
+      <figcaption class="prod-info">
+        <h3>Home office</h3>
+        <p>Ergonomia, iluminação e armazenamento sob medida para produtividade com estilo.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="prod-card">
+      <img src="/assets/img/Banheiro.png" alt="Banheiros planejados">
+      <figcaption class="prod-info">
+        <h3>Banheiros</h3>
+        <p>Bancadas, espelhos e armários planejados trazendo praticidade e sofisticação.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="prod-card">
+      <img src="/assets/img/Area Gourmet.png " alt="Área gourmet planejada">
+      <figcaption class="prod-info">
+        <h3>Área gourmet</h3>
+        <p>Funcionalidade ao ar livre: bancadas, churrasqueiras e armários resistentes ao uso.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SOBRE =================== -->
+<section class="section about" id="sobre">
+  <div class="container wrap">
+    <div class="shot"></div>
+    <div>
+      <h2 class="h2 gold-underline">Sobre nós</h2>
+      <p class="muted">Há mais de 10 anos transformamos sonhos em realidade, criando móveis sob medida que aliam funcionalidade, qualidade e estilo. <strong>Nosso compromisso é entregar soluções personalizadas que reflitam a sua personalidade e atendam às suas necessidades com perfeição.</strong></p>
+      <p class="muted">Com uma equipe experiente e apaixonada pelo que faz, trabalhamos com materiais de alta qualidade e as tendências mais modernas do design. Cada detalhe é pensado com cuidado e dedicação, porque acreditamos que o bom gosto está nos mínimos detalhes.</p>
+      <p class="muted"><strong>Valoretto Móveis e Planejados:</strong> O valor do bom gosto em cada detalhe. Transformando espaços em ambientes únicos, feitos especialmente para você.</p>
+
+      <a class="btn" href="https://wa.me/5511995643624?text=Ol%C3%A1!%20Quero%20conversar%20com%20a%20Valoretto%20sobre%20meu%20projeto." target="_blank" rel="noopener">Entre em contato!</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="section formfaq" id="contato">
+  <div class="container form-wrap">
+    <h2 class="h2" style="text-align:center;color:var(--gold)">Formulário de contato</h2>
+    <p class="muted" style="text-align:center;margin-top:6px">Preencha o formulário abaixo — enviaremos por WhatsApp e também por e-mail.</p>
+
+    <form id="zapForm" class="form">
+      <input class="input" name="nome" placeholder="Digite seu nome..." required />
+      <input class="input" name="cidade" placeholder="Cidade / estado" />
+      <input class="input" name="whats" placeholder="Seu Whatsapp..." />
+      <input class="input" name="email" placeholder="Seu e-mail" type="email" />
+      <textarea class="input" name="msg" placeholder="Deixe sua mensagem aqui..."></textarea>
+      <button class="btn" type="submit" style="grid-column:1/-1">Enviar e entrar em contato</button>
+    </form>
+    <p class="muted" style="text-align:center;margin-top:8px">Seus dados nunca serão divulgados</p>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container foot-grid">
+    <div><!-- “Sobre • Fale conosco” removido conforme pedido --></div>
+    <div>
+      <strong style="color:var(--gold)">Redes Sociais</strong><br>
+      <a href="https://www.instagram.com/valorettoplanejados/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Instagram">Instagram</a>
+    </div>
+  </div>
+
+  <div class="container copy">
+    © Copyright · 2025 · Valoretto Móveis e Planejados · Todos os direitos reservados
+    <div class="madeby">Produzido por <strong>Grupo Solano</strong></div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="https://wa.me/5511995643624?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Valoretto." class="whats" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <path fill="#FFFFFF" d="M19.11 17.26c-.27-.14-1.6-.79-1.86-.88-.25-.09-.43-.14-.62 .14-.18 .27-.71 .88-.87 1.06-.16 .18-.32 .2-.59 .07-.27-.14-1.14-.42-2.17-1.33-.8-.71-1.34-1.59-1.5-1.86-.16-.27-.02-.42 .12-.55 .12-.12 .27-.32 .41-.48 .14-.16 .18-.27 .27-.46 .09-.18 .05-.34-.02-.48-.07-.14-.62-1.49-.85-2.04-.22-.53-.45-.45-.62-.46l-.53-.01c-.18 0-.48 .07-.73 .34-.25 .27-.96 .93-.96 2.26 0 1.33 .98 2.62 1.12 2.8 .14 .18 1.93 2.95 4.69 4.02 .65 .28 1.16 .45 1.56 .57 .65 .21 1.24 .18 1.71 .11 .52-.08 1.6-.65 1.83-1.28 .23-.62 .23-1.15 .16-1.27-.07-.11-.25-.18-.52-.32z"/>
+    <path fill="#FFFFFF" d="M26.02 5.98A11.93 11.93 0 1 0 4.07 22.63L3 28l5.5-1.43a11.93 11.93 0 0 0 17.53-10.38 11.9 11.9 0 0 0-4-10.21zm-6.08 18.73a9.83 9.83 0 0 1-8.36-.47l-.6-.36-3.26 .84 .87-3.18-.39-.65a9.84 9.84 0 1 1 11.74 3.82z"/>
+  </svg>
+</a>
+
+<script>
+/* Config centralizada */
+const WHATS_NUMBER = '5511995643624';
+const CONTACT_EMAIL = 'valorettoplanejados@gmail.com';
+
+/* Helpers */
+function buildMessage({nome, cidade, whats, email, msg}) {
+  return `Olá! Sou ${nome||''}.
+Cidade/Estado: ${cidade||''}
+WhatsApp: ${whats||''}
+E-mail: ${email||''}
+
+Mensagem:
+${msg||''}`;
+}
+
+function openWhatsWithText(texto){
+  const url = `https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(texto)}`;
+  window.open(url, '_blank');
+  window.location.href = url;
+}
+
+function openMailtoWithText(texto){
+  const subject = 'Novo contato pelo site - Valoretto Móveis e Planejados';
+  const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(texto)}`;
+  setTimeout(()=>window.open(url, '_blank'), 300);
+}
+
+/* Form -> WhatsApp + e-mail */
+document.getElementById('zapForm')?.addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const payload = {
+    nome:  data.get('nome')  || '',
+    cidade:data.get('cidade')|| '',
+    whats: data.get('whats') || '',
+    email: data.get('email') || '',
+    msg:   data.get('msg')   || ''
+  };
+  const texto = buildMessage(payload);
+  openWhatsWithText(texto);
+  openMailtoWithText(texto);
+});
+</script>
+</body>
+</html>
